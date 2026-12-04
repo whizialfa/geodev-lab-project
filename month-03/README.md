@@ -12,7 +12,7 @@ Which wards in central Abuja have the fewest mapped health facilities relative t
 2. Joins WorldPop-derived ward population from `abujawards.csv` by cleaned ward name.
 3. Counts facilities in each ward (spatial join) and measures nearest-facility distance from each ward centroid.
 4. Computes mean NDVI per ward from the Week 12 Landsat raster.
-5. Writes a GeoPackage, CSV, A3 QGIS pressure plate (house labeling/titling from `week-14/map_preferences.py`) and log under `week-14/outputs/`.
+5. Writes a GeoPackage, CSV, matplotlib choropleth PNG with legend, and log under `week-14/outputs/`.
 
 ## How to run it
 

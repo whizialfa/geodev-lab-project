@@ -7,10 +7,15 @@ import re
 from pathlib import Path
 
 import geopandas as gpd
+import matplotlib.pyplot as plt
+from matplotlib.colors import BoundaryNorm, ListedColormap
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 import rasterio
 from rasterio.mask import mask
+
+import map_preferences as prefs
 
 logger = logging.getLogger("amac_pipeline")
 
@@ -155,4 +160,53 @@ def mean_raster_by_polygon(
     out = wards.merge(stats, on="ward", how="left")
     logger.info("Raster zonal means written for %s wards from %s", len(stats), raster_path)
     return out
+
+
+def make_choropleth_map(wards: gpd.GeoDataFrame, output_path: Path) -> None:
+    """Save a matplotlib choropleth PNG with a legend (Classroom-safe map output)."""
+    bounds = [0.0] + [float(upper) for upper, _rgb, _label in prefs.PRESSURE_CLASSES]
+    colors = [tuple(c / 255 for c in rgb) for _upper, rgb, _label in prefs.PRESSURE_CLASSES]
+    labels = [label for _upper, _rgb, label in prefs.PRESSURE_CLASSES]
+    cmap = ListedColormap(colors)
+    norm = BoundaryNorm(bounds, cmap.N)
+
+    plot_gdf = wards.to_crs(epsg=3857)
+    fig, ax = plt.subplots(figsize=(8, 9))
+    plot_gdf.plot(
+        column=prefs.PRESSURE_FIELD,
+        cmap=cmap,
+        norm=norm,
+        linewidth=0.8,
+        edgecolor="#333333",
+        ax=ax,
+        legend=False,
+    )
+    for _, row in plot_gdf.iterrows():
+        point = row.geometry.representative_point()
+        ax.annotate(
+            str(row[prefs.LABEL_FIELD]),
+            xy=(point.x, point.y),
+            ha="center",
+            va="center",
+            fontsize=8,
+            color="#111111",
+        )
+    ax.set_title(f"{prefs.TITLE}\n{prefs.SUBTITLE}", fontsize=12)
+    ax.set_axis_off()
+    handles = [
+        Patch(facecolor=color, edgecolor="#333333", label=label)
+        for color, label in zip(colors, labels)
+    ]
+    ax.legend(
+        handles=handles,
+        title=prefs.LEGEND_TITLE,
+        loc="lower left",
+        frameon=True,
+        fontsize=8,
+        title_fontsize=9,
+    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info("Wrote map %s", output_path)
 

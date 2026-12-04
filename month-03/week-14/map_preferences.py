@@ -1,8 +1,7 @@
-"""House labeling and titling preferences for Week 14 (and reuse).
+"""Title, legend and class wording for the Week 14 matplotlib map.
 
-These are the settings the QGIS plate script reads. Geography maps are
-headless QGIS plates, not matplotlib. Keep titles plain-language and
-ward labels Helvetica with a white halo.
+The Classroom pipeline map is matplotlib (uv-runnable). Optional QGIS plate
+script can reuse the same title/legend strings if you rebuild it later.
 """
 
 from __future__ import annotations

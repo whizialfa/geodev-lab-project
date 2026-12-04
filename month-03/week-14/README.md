@@ -22,7 +22,7 @@ Needs the local Week 12 NDVI raster at `data/raw/week12_amac/ndvi_amac.tif` (kep
 
 Helpers live in `ward_tools.py`. Settings and the five stages live in `pipeline.py`.
 
-Titling and ward-label preferences live in `map_preferences.py`. The map PNG is an A3 headless QGIS plate (`scripts/build_week14_pressure_plate.py`), not matplotlib — Helvetica ward labels with a 2 pt white halo, plain-language title/subtitle, snug legend, footnote, north, scale and credit.
+Title and legend wording live in `map_preferences.py`. The map PNG is a **matplotlib** choropleth with a legend (same style family as Weeks 10–12 teaching maps), so `uv run` is enough — no QGIS required for marking.
 
 ## Outputs
 
@@ -30,5 +30,5 @@ Titling and ward-label preferences live in `map_preferences.py`. The map PNG is 
 |---|---|
 | `outputs/amac_ward_indicators.gpkg` | Ward polygons with all indicators |
 | `outputs/amac_ward_indicators.csv` | Same table without geometry |
-| `outputs/amac_people_per_facility.png` | A3 QGIS plate with house furniture |
+| `outputs/amac_people_per_facility.png` | Matplotlib choropleth with legend |
 | `outputs/pipeline.log` | Run log, including warning checks |

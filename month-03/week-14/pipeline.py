@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import logging
-import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +17,7 @@ from ward_tools import (
     join_population_table,
     load_facilities_layer,
     load_wards,
+    make_choropleth_map,
     mean_raster_by_polygon,
     nearest_facility_distance,
 )
@@ -164,25 +163,8 @@ def stage_raster_and_checks(wards):
     return wards
 
 
-def _build_qgis_plate() -> None:
-    """Export the A3 pressure plate with house labeling/titling via headless QGIS."""
-    qgis_python = Path("/Applications/QGIS.app/Contents/MacOS/bin/python3.9")
-    plate_script = REPO_ROOT / "scripts" / "build_week14_pressure_plate.py"
-    if not qgis_python.exists():
-        raise FileNotFoundError(f"QGIS Python not found at {qgis_python}")
-    env = os.environ.copy()
-    env.pop("PYTHONPATH", None)
-    logger.info("Building QGIS plate with map_preferences labeling/titling")
-    subprocess.run(
-        [str(qgis_python), str(plate_script)],
-        cwd=str(REPO_ROOT),
-        env=env,
-        check=True,
-    )
-
-
 def stage_write(wards):
-    """Stage 5 — write GeoPackage, CSV, QGIS map PNG and leave the log on disk."""
+    """Stage 5 — write GeoPackage, CSV, matplotlib map PNG and leave the log on disk."""
     logger.info("STAGE 5 write outputs")
     indicator_cols = [
         "ward",
@@ -202,7 +184,8 @@ def stage_write(wards):
         GPKG_OUT.unlink()
     result.to_file(GPKG_OUT, layer="ward_indicators", driver="GPKG")
     result.drop(columns="geometry").to_csv(CSV_OUT, index=False)
-    _build_qgis_plate()
+    # Matplotlib map only — graders need uv + project packages, not QGIS.
+    make_choropleth_map(result, MAP_OUT)
 
     logger.info("Wrote %s", GPKG_OUT.relative_to(REPO_ROOT))
     logger.info("Wrote %s", CSV_OUT.relative_to(REPO_ROOT))
