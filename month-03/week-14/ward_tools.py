@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 import geopandas as gpd
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import rasterio
@@ -157,30 +156,3 @@ def mean_raster_by_polygon(
     logger.info("Raster zonal means written for %s wards from %s", len(stats), raster_path)
     return out
 
-
-def make_choropleth_map(
-    wards: gpd.GeoDataFrame,
-    column: str,
-    title: str,
-    output_path: Path,
-    cmap: str = "YlOrRd",
-) -> None:
-    """Save a ward choropleth PNG with a colour bar legend."""
-    plot_gdf = wards.to_crs(epsg=3857)
-    fig, ax = plt.subplots(figsize=(8, 9))
-    plot_gdf.plot(
-        column=column,
-        cmap=cmap,
-        linewidth=0.6,
-        edgecolor="#222222",
-        legend=True,
-        legend_kwds={"label": column, "shrink": 0.65},
-        ax=ax,
-        missing_kwds={"color": "lightgrey", "label": "No data"},
-    )
-    ax.set_title(title)
-    ax.set_axis_off()
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output_path, dpi=150, bbox_inches="tight")
-    plt.close(fig)
-    logger.info("Wrote map %s", output_path)
