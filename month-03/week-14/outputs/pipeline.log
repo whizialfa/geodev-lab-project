@@ -1,0 +1,23 @@
+INFO AMAC pipeline start — Ten study wards in central Abuja (AMAC and Bwari)
+INFO STAGE 1 load
+INFO Question: Which wards in central Abuja (AMAC/Bwari study set) have the fewest mapped health facilities relative to population, and how does greenness sit beside that pressure?
+INFO Loaded 10 wards from /Users/atimakaduh/Documents/GeoDev Lab/geodev-lab-project/data/processed/amac_analysis_ready.gpkg
+INFO Loaded 259 facilities from /Users/atimakaduh/Documents/GeoDev Lab/geodev-lab-project/data/processed/amac_analysis_ready.gpkg
+INFO STAGE 2 prepare
+INFO Population join matched 10 of 10 wards
+INFO Study wards after population join: 10
+INFO STAGE 3 spatial indicators
+INFO Spatial facility count: 259 points fell in wards (of 259)
+INFO Nearest facility distances range 107.7–1883.5 m
+INFO STAGE 4 raster indicators and checks
+INFO Raster zonal means written for 10 wards from /Users/atimakaduh/Documents/GeoDev Lab/geodev-lab-project/data/raw/week12_amac/ndvi_amac.tif
+INFO NDVI check passed: all ward means sit inside -1…1
+WARNING People per facility >= 10,000 (extreme pressure): Garki, Gwarinpa, Kabusa, Dutse
+WARNING Ward centroids farther than 1.5 km from a clinic: City Centre (1604 m), Kabusa (1884 m)
+INFO STAGE 5 write outputs
+INFO Wrote map /Users/atimakaduh/Documents/GeoDev Lab/geodev-lab-project/month-03/week-14/outputs/amac_people_per_facility.png
+INFO Wrote month-03/week-14/outputs/amac_ward_indicators.gpkg
+INFO Wrote month-03/week-14/outputs/amac_ward_indicators.csv
+INFO Wrote month-03/week-14/outputs/amac_people_per_facility.png
+INFO Highest pressure: Kabusa — 14493 people per facility (30 clinics, pop 434789, mean NDVI 0.4878)
+INFO AMAC pipeline finished

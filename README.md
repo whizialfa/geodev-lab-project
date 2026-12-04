@@ -94,3 +94,8 @@ The idea that finally clicked this month is that a function which prints is not 
 - Week 11: CRS and spatial operations. Reprojected to EPSG:32632 and measured AMAC ward areas and 2 km facility reach gaps.
 - Week 12: Rasters. Computed NDVI for central Abuja (AMAC study wards) and summarised it per ward.
 - Week 13: Batch processing. my_batch.py processes AMAC facility CSV splits for every file in a folder and logs each run.
+- Week 14: Pipeline. One command builds people-per-facility, nearest-clinic distance and mean NDVI for the ten central Abuja study wards.
+
+### Month 3 reflection
+
+The idea that finally clicked this month is that a spatial answer is just a table with a geometry column, so the same join, count and summarise habits from Month 2 still decide whether the map is honest. CRS choice is still a bit fuzzy when I switch between a raster’s native grid and a ward polygon layer — I have to stop and ask which object should move. The Week 14 pipeline says Kabusa remains the most pressured ward at about 14,500 people per mapped clinic, and that greener wards like Dutse and Kabusa are not automatically the best served.
