@@ -1,0 +1,4 @@
+file_name,rows,status,note,output_path
+egbeda_points.csv,5,ok,Egbeda fix applied: lat/lon renamed to latitude/longitude,data/processed/lga_points/egbeda_points.gpkg
+ibadan_north_points.csv,8,ok,standard columns,data/processed/lga_points/ibadan_north_points.gpkg
+lagelu_points.csv,4,ok,standard columns,data/processed/lga_points/lagelu_points.gpkg

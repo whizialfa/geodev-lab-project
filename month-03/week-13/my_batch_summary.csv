@@ -1,0 +1,5 @@
+file_name,rows,status,note,output_path
+amac_broken_xy.csv,0,failed,"Missing columns: latitude, longitude. This file was left broken on purpose to test the batch log.",
+amac_hospitals.csv,25,ok,converted to points,data/processed/challenge_points/amac_hospitals.gpkg
+amac_primary.csv,40,ok,converted to points,data/processed/challenge_points/amac_primary.gpkg
+amac_secondary.csv,30,ok,converted to points,data/processed/challenge_points/amac_secondary.gpkg

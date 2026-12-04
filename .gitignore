@@ -8,3 +8,7 @@ __pycache__/
 # Week 12 rasters stay local
 data/raw/week12/
 data/raw/week12_amac/
+
+# Week 13 batch GeoPackages stay local; summaries and logs are committed
+data/processed/lga_points/
+month-03/week-13/data/processed/
